@@ -1,0 +1,29 @@
+{
+  "creraces:name": "ability.creraces.light_orb.name",
+  "creraces:description": "ability.creraces.light_orb.description",
+  "creraces:type": "active",
+  "creraces:icon": "minecraft:glowstone_dust",
+  "creraces:cooldown": 160,
+  "creraces:cost": 15,
+  "creraces:race": [
+    "creraces:day_fairy"
+  ],
+  "creraces:actions": [
+    {
+      "type": "creraces:play_sound",
+      "sound": "minecraft:block.chorus_flower.grow",
+      "source": "neutral",
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    {
+      "type": "creraces:place_block",
+      "block": "creraces:light_orb",
+      "position": {
+        "from": "aim",
+        "range": 7.0,
+		"adjacent": true
+      }
+    }
+  ]
+}

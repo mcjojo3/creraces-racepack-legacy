@@ -1,0 +1,36 @@
+{
+  "actions": [
+    {
+      "type": "creraces:modify_value",
+      "state": "element_fire",
+      "value": "$(fire)"
+    },
+    {
+      "type": "creraces:modify_value",
+      "state": "element_water",
+      "value": "$(water)"
+    },
+    {
+      "type": "creraces:modify_value",
+      "state": "element_earth",
+      "value": "$(earth)"
+    },
+    {
+      "type": "creraces:modify_value",
+      "state": "element_air",
+      "value": "$(air)"
+    },
+    {
+      "type": "creraces:refresh_stats"
+    },
+    {
+      "type": "creraces:item_animation",
+      "item": "$(rune)"
+    },
+    {
+      "type": "creraces:message",
+      "text": "$(message)",
+      "actionbar": true
+    }
+  ]
+}

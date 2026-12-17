@@ -1,0 +1,184 @@
+{
+  "creraces:name": "ability.creraces.rune_cycle.name",
+  "creraces:description": "ability.creraces.rune_cycle.description",
+  "creraces:type": "active",
+  "creraces:cost": 5,
+  "creraces:icon": "creraces:textures/item/rune_clear.png",
+  "creraces:race": [
+    "creraces:elementalist"
+  ],
+  "creraces:actions": [
+    {
+      "type": "creraces:conditional",
+      "condition": {
+        "type": "creraces:and",
+        "conditions": [
+          {
+            "type": "creraces:has_item",
+            "slot": "inventory",
+            "item": "creraces:rune_fire"
+          },
+          {
+            "type": "creraces:and",
+            "conditions": [
+              {
+                "type": "creraces:not",
+                "condition": {
+                  "type": "creraces:compare",
+                  "value": "state:element_fire",
+                  "to": 1
+                }
+              },
+              {
+                "type": "creraces:not",
+                "condition": {
+                  "type": "creraces:compare",
+                  "value": "state:element_water",
+                  "to": 1
+                }
+              },
+              {
+                "type": "creraces:not",
+                "condition": {
+                  "type": "creraces:compare",
+                  "value": "state:element_earth",
+                  "to": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "if_true": [
+        {
+          "type": "creraces:template",
+          "template": "creraces:elementalist/set_element",
+          "args": {
+            "fire": 1,
+            "water": 0,
+            "earth": 0,
+            "air": 0,
+            "rune": "creraces:rune_fire",
+            "message": "msg.creraces.elementalist.fire"
+          }
+        }
+      ],
+      "if_false": [
+        {
+          "type": "creraces:conditional",
+          "condition": {
+            "type": "creraces:and",
+            "conditions": [
+              {
+                "type": "creraces:has_item",
+                "slot": "inventory",
+                "item": "creraces:rune_water"
+              },
+              {
+                "type": "creraces:compare",
+                "value": "state:element_fire",
+                "to": 1
+              }
+            ]
+          },
+          "if_true": [
+            {
+              "type": "creraces:template",
+              "template": "creraces:elementalist/set_element",
+              "args": {
+                "fire": 0,
+                "water": 1,
+                "earth": 0,
+                "air": 0,
+                "rune": "creraces:rune_water",
+                "message": "msg.creraces.elementalist.water"
+              }
+            }
+          ],
+          "if_false": [
+            {
+              "type": "creraces:conditional",
+              "condition": {
+                "type": "creraces:and",
+                "conditions": [
+                  {
+                    "type": "creraces:has_item",
+                    "slot": "inventory",
+                    "item": "creraces:rune_earth"
+                  },
+                  {
+                    "type": "creraces:compare",
+                    "value": "state:element_water",
+                    "to": 1
+                  }
+                ]
+              },
+              "if_true": [
+                {
+                  "type": "creraces:template",
+                  "template": "creraces:elementalist/set_element",
+                  "args": {
+                    "fire": 0,
+                    "water": 0,
+                    "earth": 1,
+                    "air": 0,
+                    "rune": "creraces:rune_earth",
+                    "message": "msg.creraces.elementalist.earth"
+                  }
+                }
+              ],
+              "if_false": [
+                {
+                  "type": "creraces:conditional",
+                  "condition": {
+                    "type": "creraces:and",
+                    "conditions": [
+                      {
+                        "type": "creraces:has_item",
+                        "slot": "inventory",
+                        "item": "creraces:rune_air"
+                      },
+                      {
+                        "type": "creraces:compare",
+                        "value": "state:element_earth",
+                        "to": 1
+                      }
+                    ]
+                  },
+                  "if_true": [
+                    {
+                      "type": "creraces:template",
+                      "template": "creraces:elementalist/set_element",
+                      "args": {
+                        "fire": 0,
+                        "water": 0,
+                        "earth": 0,
+                        "air": 1,
+                        "rune": "creraces:rune_air",
+                        "message": "msg.creraces.elementalist.air"
+                      }
+                    }
+                  ],
+                  "if_false": [
+                    {
+                      "type": "creraces:play_sound",
+                      "sound": "minecraft:block.note_block.bass"
+                    },
+                    {
+                      "type": "creraces:message",
+                      "text": "msg.creraces.elementalist.missing_runes",
+                      "actionbar": true
+                    },
+                    {
+                      "type": "creraces:cancel"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

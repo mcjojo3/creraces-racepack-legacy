@@ -1,0 +1,461 @@
+{
+  "creraces:name": "race.creraces.elementalist.name",
+  "creraces:description": "race.creraces.elementalist.description",
+  "creraces:icon": "creraces:textures/screens/elementalist_icon.png",
+  "creraces:portrait": "creraces:textures/screens/elementalist_portrait.png",
+  "creraces:splash": "creraces:textures/screens/elementalist_splash.png",
+  "creraces:name_texture": "creraces:textures/screens/elementalist_text.png",
+  "creraces:bg_texture": "creraces:textures/screens/selection_legacy_bg.png",
+  "creraces:resource_type": "mana",
+  "creraces:index": 7,
+  "creraces:scale": {
+    "height": {
+      "base": 1,
+      "scales": [
+        {
+          "stat": "state:element_fire",
+          "factor": 0.1
+        },
+        {
+          "stat": "state:element_earth",
+          "factor": 0.2
+        },
+        {
+          "stat": "state:element_air",
+          "factor": -0.1
+        }
+      ]
+    },
+    "width": {
+      "base": 1,
+      "scales": [
+        {
+          "stat": "state:element_fire",
+          "factor": 0.1
+        },
+        {
+          "stat": "state:element_earth",
+          "factor": 0.2
+        },
+        {
+          "stat": "state:element_air",
+          "factor": -0.1
+        }
+      ]
+    },
+    "defense": {
+      "base": 1,
+      "scales_with": "state:element_earth",
+      "factor": 0.2
+    }
+  },
+  "creraces:starting_abilities": [
+    "creraces:elemental_power",
+    "creraces:rune_cycle"
+  ],
+  "creraces:traits": [
+    {
+      "id": "element_health",
+      "type": "creraces:attribute_modifier",
+      "attribute": "minecraft:generic.max_health",
+      "value": {
+        "base": 0,
+        "scales": [
+          {
+            "stat": "state:element_fire",
+            "factor": -4
+          },
+          {
+            "stat": "state:element_water",
+            "factor": -12
+          },
+          {
+            "stat": "state:element_air",
+            "factor": -8
+          }
+        ]
+      }
+    },
+    {
+      "id": "use_rune_fire",
+      "type": "creraces:item_interaction",
+      "item": "creraces:rune_fire",
+      "actions": [
+        {
+          "type": "creraces:template",
+          "template": "creraces:elementalist/set_element",
+          "args": {
+            "fire": 1,
+            "water": 0,
+            "earth": 0,
+            "air": 0,
+            "rune": "creraces:rune_fire",
+            "message": "msg.creraces.elementalist.fire"
+          }
+        }
+      ]
+    },
+    {
+      "id": "use_rune_water",
+      "type": "creraces:item_interaction",
+      "item": "creraces:rune_water",
+      "actions": [
+        {
+          "type": "creraces:template",
+          "template": "creraces:elementalist/set_element",
+          "args": {
+            "fire": 0,
+            "water": 1,
+            "earth": 0,
+            "air": 0,
+            "rune": "creraces:rune_water",
+            "message": "msg.creraces.elementalist.water"
+          }
+        }
+      ]
+    },
+    {
+      "id": "use_rune_earth",
+      "type": "creraces:item_interaction",
+      "item": "creraces:rune_earth",
+      "actions": [
+        {
+          "type": "creraces:template",
+          "template": "creraces:elementalist/set_element",
+          "args": {
+            "fire": 0,
+            "water": 0,
+            "earth": 1,
+            "air": 0,
+            "rune": "creraces:rune_earth",
+            "message": "msg.creraces.elementalist.earth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "use_rune_air",
+      "type": "creraces:item_interaction",
+      "item": "creraces:rune_air",
+      "actions": [
+        {
+          "type": "creraces:template",
+          "template": "creraces:elementalist/set_element",
+          "args": {
+            "fire": 0,
+            "water": 0,
+            "earth": 0,
+            "air": 1,
+            "rune": "creraces:rune_air",
+            "message": "msg.creraces.elementalist.air"
+          }
+        }
+      ]
+    },
+    {
+      "id": "use_rune_clear",
+      "type": "creraces:item_interaction",
+      "item": "creraces:rune_clear",
+      "actions": [
+        {
+          "type": "creraces:template",
+          "template": "creraces:elementalist/set_element",
+          "args": {
+            "fire": 0,
+            "water": 0,
+            "earth": 0,
+            "air": 0,
+            "rune": "creraces:rune_clear",
+            "message": "msg.creraces.elementalist.clear"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fire_element",
+      "type": "creraces:keep_effect",
+      "condition": {
+        "type": "creraces:compare",
+        "value": "state:element_fire",
+        "to": 1
+      },
+      "effect": "minecraft:fire_resistance",
+      "visible": false
+    },
+    {
+      "id": "fire_element_extinguish",
+      "type": "creraces:on_tick",
+      "interval": 1,
+      "condition": {
+        "type": "creraces:compare",
+        "value": "state:element_fire",
+        "to": 1
+      },
+      "actions": [
+        {
+          "type": "creraces:modify_value",
+          "resource": "fire_ticks",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "water_element",
+      "type": "creraces:keep_effect",
+      "condition": {
+        "type": "creraces:compare",
+        "value": "state:element_water",
+        "to": 1
+      },
+      "effects": [
+        {
+          "effect": "minecraft:regeneration",
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:conduit_power",
+          "amplifier": 0
+        }
+      ],
+      "visible": false
+    },
+    {
+      "id": "air_element",
+      "type": "creraces:keep_effect",
+      "condition": {
+        "type": "creraces:compare",
+        "value": "state:element_air",
+        "to": 1
+      },
+      "effect": "minecraft:speed",
+      "visible": false
+    },
+    {
+      "id": "element_strike",
+      "type": "creraces:on_hit",
+      "targets": [
+        "all"
+      ],
+      "actions": [
+        {
+          "type": "creraces:conditional",
+          "condition": {
+            "type": "creraces:and",
+            "conditions": [
+              {
+                "type": "creraces:compare",
+                "value": "state:element_fire",
+                "to": 1
+              },
+              {
+                "type": "creraces:compare",
+                "value": {
+                  "scales_with": "state:element_fire",
+                  "entity": "target"
+                },
+                "operator": "<",
+                "to": 1
+              }
+            ]
+          },
+          "if_true": [
+            {
+              "type": "creraces:set_on_fire",
+              "duration": 60
+            }
+          ]
+        },
+        {
+          "type": "creraces:conditional",
+          "condition": {
+            "type": "creraces:and",
+            "conditions": [
+              {
+                "type": "creraces:compare",
+                "value": "state:element_water",
+                "to": 1
+              },
+              {
+                "type": "creraces:compare",
+                "value": {
+                  "scales_with": "state:element_water",
+                  "entity": "target"
+                },
+                "operator": "<",
+                "to": 1
+              }
+            ]
+          },
+          "if_true": [
+            {
+              "type": "creraces:apply_effect",
+              "effect": "minecraft:poison",
+              "duration": 60
+            }
+          ]
+        },
+        {
+          "type": "creraces:conditional",
+          "condition": {
+            "type": "creraces:and",
+            "conditions": [
+              {
+                "type": "creraces:compare",
+                "value": "state:element_earth",
+                "to": 1
+              },
+              {
+                "type": "creraces:compare",
+                "value": {
+                  "scales_with": "state:element_earth",
+                  "entity": "target"
+                },
+                "operator": "<",
+                "to": 1
+              }
+            ]
+          },
+          "if_true": [
+            {
+              "type": "creraces:apply_effect",
+              "effect": "minecraft:weakness",
+              "duration": 60
+            }
+          ]
+        },
+        {
+          "type": "creraces:conditional",
+          "condition": {
+            "type": "creraces:and",
+            "conditions": [
+              {
+                "type": "creraces:compare",
+                "value": "state:element_air",
+                "to": 1
+              },
+              {
+                "type": "creraces:compare",
+                "value": {
+                  "scales_with": "state:element_air",
+                  "entity": "target"
+                },
+                "operator": "<",
+                "to": 1
+              }
+            ]
+          },
+          "if_true": [
+            {
+              "type": "creraces:apply_effect",
+              "effect": "minecraft:slowness",
+              "duration": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burnout",
+      "type": "creraces:on_tick",
+      "interval": 1,
+      "condition": {
+        "type": "creraces:and",
+        "conditions": [
+          {
+            "type": "creraces:compare",
+            "value": "state:burnout",
+            "to": 1
+          },
+          {
+            "type": "creraces:compare",
+            "value": "state:element_fire",
+            "to": 1
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "creraces:spawn_particles",
+          "particle": "minecraft:flame",
+          "position": {
+            "from": "self",
+            "y": 0.1
+          },
+          "shape": "disc",
+          "radius": 1.2,
+          "count": 6
+        },
+        {
+          "type": "creraces:aoe",
+          "radius": 0.9,
+          "actions": [
+            {
+              "type": "creraces:set_on_fire",
+              "duration": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "burnout_drain",
+      "type": "creraces:on_tick",
+      "interval": 20,
+      "condition": {
+        "type": "creraces:and",
+        "conditions": [
+          {
+            "type": "creraces:compare",
+            "value": "state:burnout",
+            "to": 1
+          },
+          {
+            "type": "creraces:compare",
+            "value": "state:element_fire",
+            "to": 1
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "creraces:conditional",
+          "condition": {
+            "type": "creraces:compare",
+            "value": "resource:mana",
+            "operator": ">=",
+            "to": 3
+          },
+          "if_true": [
+            {
+              "type": "creraces:modify_value",
+              "resource": "mana",
+              "operation": "add",
+              "value": -3
+            }
+          ],
+          "if_false": [
+            {
+              "type": "creraces:modify_value",
+              "state": "burnout",
+              "value": 0
+            },
+            {
+              "type": "creraces:modify_value",
+              "cooldown": "creraces:elemental_power",
+              "value": 128
+            },
+            {
+              "type": "creraces:play_sound",
+              "sound": "minecraft:block.note_block.bass"
+            },
+            {
+              "type": "creraces:message",
+              "text": "msg.creraces.elementalist.burnout_out",
+              "actionbar": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

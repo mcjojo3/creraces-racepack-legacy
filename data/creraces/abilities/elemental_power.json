@@ -1,0 +1,246 @@
+{
+  "creraces:name": "ability.creraces.elemental_power.name",
+  "creraces:description": "ability.creraces.elemental_power.description",
+  "creraces:type": "active",
+  "creraces:icon": "creraces:textures/item/rune_fire.png",
+  "creraces:cooldown": 128,
+  "creraces:race": [
+    "creraces:elementalist"
+  ],
+  "creraces:actions": [
+    {
+      "type": "creraces:conditional",
+      "condition": {
+        "type": "creraces:compare",
+        "value": "state:element_fire",
+        "to": 1
+      },
+      "if_true": [
+        {
+          "type": "creraces:toggle_state",
+          "state": "burnout",
+          "on_enable": [
+            {
+              "type": "creraces:conditional",
+              "condition": {
+                "type": "creraces:compare",
+                "value": "resource:mana",
+                "operator": ">=",
+                "to": 15
+              },
+              "if_true": [
+                {
+                  "type": "creraces:modify_value",
+                  "resource": "mana",
+                  "operation": "add",
+                  "value": -15
+                },
+                {
+                  "type": "creraces:play_sound",
+                  "sound": "minecraft:block.note_block.bell"
+                },
+                {
+                  "type": "creraces:cancel"
+                }
+              ],
+              "if_false": [
+                {
+                  "type": "creraces:modify_value",
+                  "state": "burnout",
+                  "value": 0
+                },
+                {
+                  "type": "creraces:message",
+                  "text": "msg.creraces.elementalist.no_mana",
+                  "actionbar": true
+                },
+                {
+                  "type": "creraces:cancel"
+                }
+              ]
+            }
+          ],
+          "on_disable": [
+            {
+              "type": "creraces:play_sound",
+              "sound": "minecraft:block.note_block.bass"
+            },
+            {
+              "type": "creraces:modify_value",
+              "cooldown": "self",
+              "value": 128
+            },
+            {
+              "type": "creraces:cancel"
+            }
+          ]
+        }
+      ],
+      "if_false": [
+        {
+          "type": "creraces:conditional",
+          "condition": {
+            "type": "creraces:compare",
+            "value": "state:element_water",
+            "to": 1
+          },
+          "if_true": [
+            {
+              "type": "creraces:conditional",
+              "condition": {
+                "type": "creraces:compare",
+                "value": "resource:mana",
+                "operator": ">=",
+                "to": 15
+              },
+              "if_true": [
+                {
+                  "type": "creraces:modify_value",
+                  "resource": "mana",
+                  "operation": "add",
+                  "value": -15
+                },
+                {
+                  "type": "creraces:play_sound",
+                  "sound": "minecraft:entity.player.splash"
+                },
+                {
+                  "type": "creraces:spawn_particles",
+                  "particle": "minecraft:bubble_column_up",
+                  "count": 10,
+                  "spread": 0.2,
+                  "speed": 0.1
+                },
+                {
+                  "type": "creraces:apply_effect",
+                  "effect": "minecraft:dolphins_grace",
+                  "duration": 120
+                }
+              ],
+              "if_false": [
+                {
+                  "type": "creraces:message",
+                  "text": "msg.creraces.elementalist.no_mana",
+                  "actionbar": true
+                },
+                {
+                  "type": "creraces:cancel"
+                }
+              ]
+            }
+          ],
+          "if_false": [
+            {
+              "type": "creraces:conditional",
+              "condition": {
+                "type": "creraces:compare",
+                "value": "state:element_earth",
+                "to": 1
+              },
+              "if_true": [
+                {
+                  "type": "creraces:conditional",
+                  "condition": {
+                    "type": "creraces:compare",
+                    "value": "resource:mana",
+                    "operator": ">=",
+                    "to": 15
+                  },
+                  "if_true": [
+                    {
+                      "type": "creraces:modify_value",
+                      "resource": "mana",
+                      "operation": "add",
+                      "value": -15
+                    },
+                    {
+                      "type": "creraces:play_sound",
+                      "sound": "minecraft:item.armor.equip_iron"
+                    },
+                    {
+                      "type": "creraces:spawn_particles",
+                      "particle": "minecraft:smoke",
+                      "count": 20,
+                      "spread": 1,
+                      "speed": 1
+                    },
+                    {
+                      "type": "creraces:apply_effect",
+                      "effect": "minecraft:resistance",
+                      "duration": 200
+                    }
+                  ],
+                  "if_false": [
+                    {
+                      "type": "creraces:message",
+                      "text": "msg.creraces.elementalist.no_mana",
+                      "actionbar": true
+                    },
+                    {
+                      "type": "creraces:cancel"
+                    }
+                  ]
+                }
+              ],
+              "if_false": [
+                {
+                  "type": "creraces:conditional",
+                  "condition": {
+                    "type": "creraces:compare",
+                    "value": "state:element_air",
+                    "to": 1
+                  },
+                  "if_true": [
+                    {
+                      "type": "creraces:conditional",
+                      "condition": {
+                        "type": "creraces:compare",
+                        "value": "resource:mana",
+                        "operator": ">=",
+                        "to": 15
+                      },
+                      "if_true": [
+                        {
+                          "type": "creraces:modify_value",
+                          "resource": "mana",
+                          "operation": "add",
+                          "value": -15
+                        },
+                        {
+                          "type": "creraces:play_sound",
+                          "sound": "creraces:dash",
+                          "volume": 0.1
+                        },
+                        {
+                          "type": "creraces:apply_velocity",
+                          "mode": "look",
+                          "x": 1,
+                          "operation": "set"
+                        }
+                      ],
+                      "if_false": [
+                        {
+                          "type": "creraces:message",
+                          "text": "msg.creraces.elementalist.no_mana",
+                          "actionbar": true
+                        },
+                        {
+                          "type": "creraces:cancel"
+                        }
+                      ]
+                    }
+                  ],
+                  "if_false": [
+                    {
+                      "type": "creraces:cancel"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

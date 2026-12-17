@@ -1,0 +1,10 @@
+{
+  "race.creraces.day_fairy.name": "Dagsfe",
+  "race.creraces.day_fairy.description": "En strålande fe bunden till solen. Strålar ljus och drabbas av svaghet när den är skuggad från direkt solljus.",
+  "race.creraces.night_fairy.name": "Nattfe",
+  "race.creraces.night_fairy.description": "En nattlig fe från skuggorna. Avger mörker och drabbas av svaghet när den utsätts för direkt solljus.",
+  "ability.creraces.miasma.name": "Miasma",
+  "ability.creraces.miasma.description": "Släpper ut ett tätt moln av mörkt bläck som ger Svaghet och Blindhet till omgivande fiender.",
+  "ability.creraces.light_orb.name": "Ljussfär",
+  "ability.creraces.light_orb.description": "Manar fram en lysande ljussfär på den riktade platsen inom räckvidd."
+}

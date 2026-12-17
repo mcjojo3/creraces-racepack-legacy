@@ -1,0 +1,52 @@
+{
+  "creraces:name": "ability.creraces.miasma.name",
+  "creraces:description": "ability.creraces.miasma.description",
+  "creraces:type": "active",
+  "creraces:icon": "minecraft:textures/mob_effect/blindness.png",
+  "creraces:cooldown": 240,
+  "creraces:cost": 25,
+  "creraces:race": [
+    "creraces:night_fairy"
+  ],
+  "creraces:actions": [
+    {
+      "type": "creraces:aoe",
+      "position": {
+        "from": "self"
+      },
+      "radius": 7.0,
+      "targets": [
+        "all",
+        "!self"
+      ],
+      "fail_if_empty": true,
+      "actions": [
+        {
+          "type": "creraces:play_sound",
+          "sound": "minecraft:item.firecharge.use",
+          "volume": 1.0,
+          "pitch": 1.0
+        },
+        {
+          "type": "creraces:spawn_particles",
+          "particle": "minecraft:squid_ink",
+          "count": 500,
+          "spread": 8.0,
+          "speed": 0.1
+        },
+        {
+          "type": "creraces:apply_effect",
+          "effect": "minecraft:weakness",
+          "duration": 200,
+          "amplifier": 1
+        },
+        {
+          "type": "creraces:apply_effect",
+          "effect": "minecraft:blindness",
+          "duration": 200,
+          "amplifier": 0
+        }
+      ]
+    }
+  ]
+}
