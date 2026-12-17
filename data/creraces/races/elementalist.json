@@ -6,6 +6,7 @@
   "creraces:splash": "creraces:textures/screens/elementalist_splash.png",
   "creraces:name_texture": "creraces:textures/screens/elementalist_text.png",
   "creraces:bg_texture": "creraces:textures/screens/selection_legacy_bg.png",
+  "creraces:difficulty": 1,
   "creraces:resource_type": "mana",
   "creraces:index": 7,
   "creraces:scale": {
